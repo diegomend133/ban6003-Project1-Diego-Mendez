@@ -1,0 +1,33 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,int64,Unique identifier for each movie,movies,Original movie ID,Primary key
+tmdbId,int64,TMDB identifier for each movie,movies,Used to join credits and keywords,Unique in the ABT
+imdb_id,str,IMDb identifier for each movie,movies,Kept from original data,
+title,str,Movie title,movies,Kept from original data,
+original_title,str,Original movie title,movies,Kept from original data,
+original_language,str,Original language of the movie,movies,Kept from original data,
+release_date,str,Movie release date,movies,Kept from original data,Check date format
+runtime,float64,Movie length in minutes,movies,Converted to numeric,Zero values may be unreliable
+budget,int64,Reported production budget,movies,Converted to numeric,Zero may represent missing information
+revenue,float64,Reported movie revenue,movies,Converted to numeric,Zero may represent missing information
+popularity,float64,TMDB popularity measure,movies,Kept from original data,Can change over time
+vote_average,float64,Average TMDB vote score,movies,Kept from original data,Different from user ratings
+vote_count,float64,Number of TMDB votes,movies,Kept from original data,
+genres,str,Movie genre information,movies,Kept from original data,
+production_companies,str,Companies involved in production,movies,Kept from original data,
+production_countries,str,Countries involved in production,movies,Kept from original data,
+adult,bool,Adult content classification,movies,Kept from original data,
+status,str,Current release status of the movie,movies,Kept from original data,Some values are missing
+genres_list,str,List of movie genres,movies,Parsed from genre information,Some values are missing
+primary_genre,str,Primary genre assigned to each movie,movies,Derived from genre list,Some values are missing
+release_year,int64,Year the movie was released,movies,Extracted from release date,
+user_rating_mean,float64,Average user rating for each movie,ratings,Calculated by grouping ratings by movieId,Missing for movies without ratings
+user_rating_count,float64,Number of ratings received by a movie,ratings,Counted ratings for each movie,Used to determine target eligibility
+user_rating_std,float64,Variation in user ratings,ratings,Standard deviation of ratings by movie,Undefined for fewer than two ratings
+first_rating_date,datetime64[us],Earliest recorded user rating,ratings,Minimum rating date by movie,Missing for movies without ratings
+last_rating_date,datetime64[us],Most recent recorded user rating,ratings,Maximum rating date by movie,Missing for movies without ratings
+director,str,Director associated with the movie,credits,Extracted from crew information,Some values are missing
+top_cast,str,Main cast members in the movie,credits,Extracted from cast information,Some values are missing
+keywords_list,str,Keywords associated with each movie,keywords,Parsed from keyword data,Some values are missing
+has_revenue,Int64,Indicates whether positive revenue was reported,movies,1 when revenue is greater than zero,Zero does not necessarily mean no earnings
+rating_target_eligible,bool,Whether the movie has at least 20 user ratings,ratings,Based on user rating count,Used to identify eligible movies
+high_user_rating,Int64,Whether a movie has an average rating of at least 3.75,ratings,Binary target for movies with at least 20 ratings,Undefined for ineligible movies
